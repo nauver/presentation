@@ -1,72 +1,69 @@
-const slides = [...document.querySelectorAll('.slide')];
-const navButtons = [...document.querySelectorAll('.rail button')];
-const progress = document.getElementById('progress');
-let current = 0;
-let counted = new Set();
+const header = document.getElementById('siteHeader');
+const progress = document.getElementById('scrollProgress');
+const reveals = [...document.querySelectorAll('.reveal')];
+const statNumbers = [...document.querySelectorAll('.stat-number')];
+const storyOutput = document.getElementById('storyOutput');
+let counted = new WeakSet();
 
-function animateStats(slideIndex){
-  const cards = slides[slideIndex].querySelectorAll('.stat-card');
-  cards.forEach(card => {
-    const out = card.querySelector('.number');
-    const target = parseFloat(card.dataset.count || '0');
-    const prefix = card.dataset.prefix || '';
-    const suffix = card.dataset.suffix || '';
-    let start = 0;
-    const steps = 42;
-    let i = 0;
-    const timer = setInterval(() => {
-      i++;
-      const val = start + (target-start) * (i/steps);
-      const display = Number.isInteger(target) ? Math.round(val) : val.toFixed(1);
-      out.textContent = `${prefix}${display}${suffix}`;
-      if(i >= steps){ clearInterval(timer); out.textContent = `${prefix}${target}${suffix}`; }
-    }, 22);
+function updateProgress(){
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${height > 0 ? (scrollTop / height) * 100 : 0}%`;
+  header.classList.toggle('is-scrolled', scrollTop > 20);
+}
+
+function animateNumber(el){
+  if(counted.has(el)) return;
+  counted.add(el);
+  const target = parseFloat(el.dataset.value || '0');
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const steps = 46;
+  let i = 0;
+  const timer = setInterval(() => {
+    i++;
+    const raw = target * (i / steps);
+    const value = Number.isInteger(target) ? Math.round(raw) : raw.toFixed(1);
+    el.textContent = `${prefix}${value}${suffix}`;
+    if(i >= steps){
+      clearInterval(timer);
+      el.textContent = `${prefix}${target}${suffix}`;
+    }
+  }, 22);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      if(entry.target.classList.contains('stat')){
+        const number = entry.target.querySelector('.stat-number');
+        if(number) animateNumber(number);
+      }
+    }
   });
-}
+}, {threshold:.18});
 
-function goTo(index){
-  current = Math.max(0, Math.min(slides.length - 1, index));
-  slides.forEach((s,i) => s.classList.toggle('active', i === current));
-  navButtons.forEach((b,i) => b.classList.toggle('active', i === current));
-  progress.style.width = `${((current + 1) / slides.length) * 100}%`;
-  document.body.dataset.accent = slides[current].dataset.accent || 'yellow';
-  if(slides[current].classList.contains('stats-slide') && !counted.has(current)){
-    counted.add(current);
-    animateStats(current);
-  }
-}
+reveals.forEach(el => observer.observe(el));
+document.querySelectorAll('.stat').forEach(el => observer.observe(el));
 
-document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
-document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
-document.getElementById('fsBtn').addEventListener('click', () => {
-  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-  else document.exitFullscreen?.();
-});
-navButtons.forEach(btn => btn.addEventListener('click', () => goTo(parseInt(btn.dataset.go, 10))));
-window.addEventListener('keydown', e => {
-  if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); goTo(current + 1); }
-  if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); goTo(current - 1); }
-  if(e.key === 'Home') goTo(0);
-  if(e.key === 'End') goTo(slides.length - 1);
+const stories = {
+  region: 'Story value: a visitor is no longer only looking at CoR content. They become part of a live regional story, visible to others during the event.',
+  quiz: 'Story value: a cultural fact becomes a moment of surprise, discussion and learning. The visitor remembers the region because they had to guess.',
+  report: 'Story value: a long institutional report becomes a guided path. The reader reaches key messages faster and can still access the full source.'
+};
+
+document.querySelectorAll('.story-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    storyOutput.textContent = stories[btn.dataset.story];
+    storyOutput.animate([
+      {transform:'translateY(10px)', opacity:.55},
+      {transform:'translateY(0)', opacity:1}
+    ], {duration:330, easing:'ease-out'});
+  });
 });
 
-const demoOutput = document.getElementById('demoOutput');
-document.querySelectorAll('.demo-btn').forEach(btn => btn.addEventListener('click', () => {
-  const demo = btn.dataset.demo;
-  if(demo === 'region') demoOutput.innerHTML = 'Simulated participation: <b>visitor selects a region → adds message → admin approves → public wall updates live.</b>';
-  if(demo === 'quiz') demoOutput.innerHTML = 'Simulated quiz: <b>visitor answers → immediate feedback → short explanation → next question.</b>';
-  if(demo === 'modules') demoOutput.innerHTML = 'Reusable module: <b>adapt the same interaction model for music, flags, maps or reports.</b>';
-  demoOutput.animate([{transform:'scale(.98)',opacity:.6},{transform:'scale(1)',opacity:1}],{duration:280,easing:'ease-out'});
-}));
-
-let wheelLock = false;
-window.addEventListener('wheel', e => {
-  if(window.innerWidth <= 1050) return;
-  if(wheelLock) return;
-  if(Math.abs(e.deltaY) < 25) return;
-  wheelLock = true;
-  goTo(current + (e.deltaY > 0 ? 1 : -1));
-  setTimeout(() => wheelLock = false, 720);
-}, {passive:true});
-
-goTo(0);
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('resize', updateProgress);
+updateProgress();

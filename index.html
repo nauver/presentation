@@ -1,244 +1,231 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CoR Digital Engagement — Interactive Presentation</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>European Committee of the Regions — Digital Engagement Story</title>
+  <meta name="description" content="Interactive storytelling infographic about CoR digital engagement, gamification and AI-assisted prototyping." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-orbs" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <header class="topbar">
-    <div class="brand-lockup">
-      <div class="logo-mark" aria-label="European Committee of the Regions logo style mark">
-        <div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div>
+  <header class="site-header" id="siteHeader">
+    <a href="#top" class="brand" aria-label="European Committee of the Regions">
+      <div class="cor-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
       </div>
       <div>
-        <div class="institution">European Committee of the Regions</div>
-        <div class="deck-title">Digital Engagement & Citizen Participation</div>
+        <strong>European Committee of the Regions</strong>
+        <small>Digital engagement story</small>
       </div>
-    </div>
-    <nav class="mini-nav" aria-label="Presentation navigation">
-      <button id="prevBtn" title="Previous slide">←</button>
-      <button id="nextBtn" title="Next slide">Next →</button>
-      <button id="fsBtn" title="Fullscreen">Full screen</button>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#challenge">Challenge</a>
+      <a href="#approach">Approach</a>
+      <a href="#prototypes">Prototypes</a>
+      <a href="#pilot">Next step</a>
+      <button id="printBtn" type="button">Print/PDF</button>
     </nav>
   </header>
 
-  <aside class="rail" aria-label="Slide list">
-    <button data-go="0" class="active"><span>01</span>Start</button>
-    <button data-go="1"><span>02</span>Why</button>
-    <button data-go="2"><span>03</span>Attention</button>
-    <button data-go="3"><span>04</span>Infographics</button>
-    <button data-go="4"><span>05</span>Gamification</button>
-    <button data-go="5"><span>06</span>VEV / Copilot</button>
-    <button data-go="6"><span>07</span>Prototypes</button>
-    <button data-go="7"><span>08</span>Toolbox</button>
-    <button data-go="8"><span>09</span>Next step</button>
-    <button data-go="9"><span>10</span>Sources</button>
-  </aside>
-
-  <main id="deck" class="deck" tabindex="0">
-    <section class="slide hero-slide active" data-accent="yellow">
-      <div class="slide-grid two-col">
-        <div class="hero-copy">
-          <div class="eyebrow">Internal innovation concept</div>
-          <h1>From CoR content to active participation</h1>
-          <p class="lead">A practical way to make reports, regional stories and event activities more visible, more accessible and more engaging.</p>
-          <div class="statement-card">The objective is not to create games. The objective is to help people discover and remember CoR messages.</div>
+  <main id="top">
+    <section class="hero chapter active" data-theme="blue">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="chapter-label">Internal innovation concept</p>
+          <h1>From CoR content to citizen participation</h1>
+          <p class="lead">A storytelling proposal for making reports, regional stories and event activities easier to discover, easier to understand and more engaging.</p>
+          <div class="hero-message">Not games for fun. Practical digital formats to help people explore and remember CoR messages.</div>
         </div>
-        <div class="live-panel">
-          <div class="pulse-map">
-            <span style="--x:22%;--y:42%"></span><span style="--x:48%;--y:28%"></span><span style="--x:62%;--y:56%"></span><span style="--x:36%;--y:72%"></span><span style="--x:75%;--y:35%"></span>
+        <div class="hero-card reveal delay-1" aria-label="Animated regional participation visual">
+          <div class="europe-shape">
+            <i style="--x:22%;--y:42%;--d:0s"></i>
+            <i style="--x:48%;--y:28%;--d:.2s"></i>
+            <i style="--x:62%;--y:56%;--d:.4s"></i>
+            <i style="--x:35%;--y:72%;--d:.6s"></i>
+            <i style="--x:75%;--y:35%;--d:.8s"></i>
           </div>
-          <div class="panel-caption">Interactive reports · quizzes · live maps · event kiosks</div>
+          <div class="hero-card-caption">
+            <strong>Reports become stories.</strong>
+            <span>Visitors become participants.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="slide" data-accent="cyan">
-      <div class="slide-content">
-        <div class="eyebrow">The starting point</div>
-        <h2>The CoR already has strong content. The challenge is attention.</h2>
-        <p class="lead">Reports, studies, opinions and regional data are valuable, but audiences at events and online expect content that is visual, fast to understand and participatory.</p>
-        <div class="big-quote">“How can we help citizens discover CoR content in a more engaging way?”</div>
-        <div class="cards three">
-          <article><strong>Visibility</strong><span>Make key messages easier to see and share.</span></article>
-          <article><strong>Accessibility</strong><span>Turn complex information into clear visual stories.</span></article>
-          <article><strong>Participation</strong><span>Move visitors from passive observers to active contributors.</span></article>
+    <section id="challenge" class="chapter white-section">
+      <div class="container narrow">
+        <p class="chapter-label reveal">Chapter 1</p>
+        <h2 class="reveal">The CoR already produces valuable content.</h2>
+        <p class="big-text reveal delay-1">The question is not whether the content exists. The question is how to make more people stop, explore and remember it.</p>
+      </div>
+      <div class="container stat-row">
+        <article class="stat reveal">
+          <span class="stat-number" data-value="20" data-suffix="%">0%</span>
+          <p>of words are likely read on an average web page.</p>
+          <small>Nielsen Norman Group</small>
+        </article>
+        <article class="stat reveal delay-1">
+          <span class="stat-number" data-value="52.6" data-prefix="+" data-suffix="%">0%</span>
+          <p>reported engagement increase for interactive content compared with static content.</p>
+          <small>Content Marketing Institute / Mediafly</small>
+        </article>
+        <article class="stat reveal delay-2">
+          <span class="stat-number" data-value="12" data-suffix="/15">0/15</span>
+          <p>studies in a systematic review found significant positive effects of gamification.</p>
+          <small>PLOS ONE</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter split-section blue-soft">
+      <div class="container split">
+        <div class="reveal">
+          <p class="chapter-label">Chapter 2</p>
+          <h2>From long report to guided experience</h2>
+          <p class="body-text">The official report remains the reference. The interactive version works as a clear entry point for people who need to understand the key points quickly.</p>
+        </div>
+        <div class="report-transform reveal delay-1" aria-label="Report transformed into interactive story">
+          <div class="doc old-doc">
+            <span>PDF report</span>
+            <b></b><b></b><b></b><b></b><b></b>
+          </div>
+          <div class="arrow">→</div>
+          <div class="doc new-doc">
+            <span>Interactive story</span>
+            <div class="mini-chart"><i></i><i></i><i></i><i></i></div>
+            <em>Key message</em>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="slide stats-slide" data-accent="pink">
-      <div class="slide-content">
-        <div class="eyebrow">External engagement indicators</div>
-        <h2>Why interactive formats are worth testing</h2>
-        <div class="stats-wall">
-          <article class="stat-card" data-count="20" data-suffix="%">
-            <div class="number">0%</div>
-            <p>of words are likely read on an average web page.</p>
-            <small>Nielsen Norman Group</small>
-          </article>
-          <article class="stat-card hot" data-count="52.6" data-prefix="+" data-suffix="%">
-            <div class="number">0%</div>
-            <p>more engagement reported for interactive content compared with static content.</p>
-            <small>Content Marketing Institute / Mediafly</small>
-          </article>
-          <article class="stat-card" data-count="12" data-suffix="/15">
-            <div class="number">0/15</div>
-            <p>studies in a systematic review found significant positive effects of gamification.</p>
-            <small>PLOS ONE</small>
-          </article>
-        </div>
-        <p class="note">These figures are used as external benchmarks, not as guaranteed CoR results. They support the idea that prototypes should be tested and measured.</p>
-      </div>
-    </section>
-
-    <section class="slide" data-accent="yellow">
-      <div class="slide-grid two-col">
-        <div>
-          <div class="eyebrow">Interactive infographics</div>
-          <h2>From long report to visual story</h2>
-          <p class="lead">The report remains the official reference. The interactive version helps people reach the key messages faster.</p>
-          <ul class="tick-list">
-            <li>Key findings first</li>
-            <li>Dynamic charts and visual explanations</li>
-            <li>Scrollytelling instead of static pages</li>
-            <li>Better suited for web, meetings and events</li>
-          </ul>
-        </div>
-        <div class="mock-report">
-          <div class="mock-top"></div>
-          <div class="mock-bars"><span></span><span></span><span></span></div>
-          <div class="mock-chart"><i style="height:45%"></i><i style="height:70%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:63%"></i></div>
-          <div class="mock-note">Complex content becomes a guided experience.</div>
+    <section id="approach" class="chapter white-section pin-story">
+      <div class="container">
+        <p class="chapter-label reveal">Chapter 3</p>
+        <h2 class="reveal">Engagement is a sequence, not a decoration.</h2>
+        <div class="journey">
+          <article class="journey-step reveal"><span>1</span><h3>Discover</h3><p>The user sees a clear visual entry point.</p></article>
+          <article class="journey-step reveal delay-1"><span>2</span><h3>Interact</h3><p>The user answers, clicks, selects or contributes.</p></article>
+          <article class="journey-step reveal delay-2"><span>3</span><h3>Understand</h3><p>The message is explained in a short and accessible way.</p></article>
+          <article class="journey-step reveal delay-3"><span>4</span><h3>Remember</h3><p>The experience makes the content more memorable.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="slide" data-accent="green">
-      <div class="slide-content">
-        <div class="eyebrow">Gamification</div>
-        <h2>Not entertainment only — engagement by design</h2>
-        <p class="lead">Gamification gives people a reason to participate, react, answer, compare, discover and remember.</p>
-        <div class="flowline">
-          <div><b>Visit</b><span>The user arrives</span></div>
-          <div><b>Interact</b><span>They answer or contribute</span></div>
-          <div><b>Discover</b><span>They learn something new</span></div>
-          <div><b>Remember</b><span>The message stays longer</span></div>
-        </div>
-        <div class="use-cases">
-          <span>Europe Day</span><span>EU Regions Week</span><span>School visits</span><span>Open Days</span><span>Public exhibitions</span><span>Awareness campaigns</span>
-        </div>
+    <section class="chapter quote-section">
+      <div class="container narrow reveal">
+        <p class="chapter-label">Key positioning</p>
+        <blockquote>“The objective is not to create games. The objective is to make CoR content more visible, more accessible and more engaging.”</blockquote>
       </div>
     </section>
 
-    <section class="slide" data-accent="purple">
-      <div class="slide-content">
-        <div class="eyebrow">Important positioning</div>
-        <h2>Vev and Copilot do not need to be in competition</h2>
-        <div class="comparison">
-          <article>
-            <h3>Vev-style value</h3>
-            <p>No-code visual production, interactive pages, strong design freedom and publishing workflows.</p>
-            <span>Useful for polished interactive content.</span>
+    <section id="prototypes" class="chapter white-section">
+      <div class="container">
+        <p class="chapter-label reveal">Chapter 4</p>
+        <h2 class="reveal">Concrete prototypes already explored</h2>
+        <p class="body-text reveal delay-1">These examples are not separate side projects. They can become reusable building blocks for events, visits and communication campaigns.</p>
+        <div class="prototype-gallery">
+          <article class="prototype-card reveal">
+            <div class="card-visual wall-visual"><span></span><span></span><span></span><span></span></div>
+            <div class="card-copy">
+              <h3>Proud of My Region</h3>
+              <p>Visitors select a region, upload a portrait and share a short message. After moderation, contributions appear on a public wall and live map.</p>
+              <button class="story-btn" data-story="region">Tell this story</button>
+            </div>
           </article>
-          <article class="featured">
-            <h3>Internal AI-assisted value</h3>
-            <p>Fast proof-of-concepts, specific CoR workflows, full code control and quick adaptation.</p>
-            <span>Useful for testing ideas before bigger investment.</span>
+          <article class="prototype-card reveal delay-1">
+            <div class="card-visual quiz-visual"><strong>?</strong><span>Where does this tradition come from?</span></div>
+            <div class="card-copy">
+              <h3>European Traditions Quiz</h3>
+              <p>A multilingual quiz to make Europe's regional diversity more surprising, accessible and fun during public activities.</p>
+              <button class="story-btn" data-story="quiz">Tell this story</button>
+            </div>
           </article>
-        </div>
-        <div class="big-quote small">The point is not “which tool is best”. The point is: can we validate useful ideas quickly with resources we already have?</div>
-      </div>
-    </section>
-
-    <section class="slide" data-accent="cyan">
-      <div class="slide-content">
-        <div class="eyebrow">Prototype examples</div>
-        <h2>Concrete formats already explored</h2>
-        <div class="prototype-grid">
-          <article class="proto-card map-card">
-            <h3>Proud of My Region</h3>
-            <p>Photo, testimony, region selection, moderation workflow, public wall and live map.</p>
-            <button class="demo-btn" data-demo="region">Show interaction</button>
-          </article>
-          <article class="proto-card quiz-card">
-            <h3>European Traditions Quiz</h3>
-            <p>Multilingual quiz about regional traditions, designed for kiosks and event screens.</p>
-            <button class="demo-btn" data-demo="quiz">Show interaction</button>
-          </article>
-          <article class="proto-card music-card">
-            <h3>Music / Flags / Maps</h3>
-            <p>Reusable modules for event engagement, learning and regional storytelling.</p>
-            <button class="demo-btn" data-demo="modules">Show interaction</button>
+          <article class="prototype-card reveal delay-2">
+            <div class="card-visual report-visual"><i></i><i></i><i></i></div>
+            <div class="card-copy">
+              <h3>Interactive Reports</h3>
+              <p>Long-form reports become scrollable visual stories, with key figures, clear messages and sources integrated into the experience.</p>
+              <button class="story-btn" data-story="report">Tell this story</button>
+            </div>
           </article>
         </div>
-        <div id="demoOutput" class="demo-output">Click a prototype card to simulate an interaction.</div>
+        <div id="storyOutput" class="story-output reveal">Click a prototype to show the narrative value.</div>
       </div>
     </section>
 
-    <section class="slide" data-accent="yellow">
-      <div class="slide-content">
-        <div class="eyebrow">Strategic value</div>
-        <h2>A reusable digital engagement toolbox</h2>
-        <div class="toolbox">
-          <div class="tool active">Interactive reports</div>
-          <div class="tool">Cultural quizzes</div>
-          <div class="tool">Live regional maps</div>
-          <div class="tool">Visitor kiosks</div>
-          <div class="tool">Storytelling walls</div>
-          <div class="tool">Event dashboards</div>
+    <section class="chapter blue-section">
+      <div class="container split">
+        <div class="reveal">
+          <p class="chapter-label light">Chapter 5</p>
+          <h2>Why rapid prototyping matters</h2>
+          <p class="body-text light-text">This is not about replacing existing tools such as Vev. It is about testing useful ideas quickly with existing licences, internal skills and low risk.</p>
         </div>
-        <div class="value-stack">
-          <span>Low marginal cost</span><span>Reusable</span><span>Multilingual</span><span>Event-ready</span><span>CoR-focused</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" data-accent="green">
-      <div class="slide-grid two-col">
-        <div>
-          <div class="eyebrow">Suggested next step</div>
-          <h2>Start small, measure, then decide</h2>
-          <p class="lead">I am not proposing a new mission or a new team. I suggest a controlled pilot approach.</p>
-          <ol class="numbered">
-            <li>Select one event or one report.</li>
-            <li>Use one prototype as a pilot.</li>
-            <li>Measure participation, completion and feedback.</li>
-            <li>Decide whether to reuse, improve or stop.</li>
-          </ol>
-        </div>
-        <div class="decision-card">
-          <h3>Decision logic</h3>
-          <div class="gauge"><span></span></div>
-          <p>If the prototype creates real value, we scale. If not, we have learned quickly and cheaply.</p>
+        <div class="timeline reveal delay-1">
+          <div><span>Idea</span></div>
+          <div><span>Prototype</span></div>
+          <div><span>Test</span></div>
+          <div><span>Feedback</span></div>
+          <div><span>Improve</span></div>
         </div>
       </div>
     </section>
 
-    <section class="slide sources-slide" data-accent="blue">
-      <div class="slide-content">
-        <div class="eyebrow">References</div>
-        <h2>Sources used for the engagement indicators</h2>
-        <div class="source-list">
-          <article><b>Nielsen Norman Group</b><span>Users read at most 28% of words on an average web page; 20% is more likely.</span><a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank">Open source</a></article>
-          <article><b>Content Marketing Institute / Mediafly</b><span>Interactive content reported 52.6% more engagement and 53% more time spent than static content.</span><a href="https://contentmarketinginstitute.com/video-visual-content/interactive-content-how-quizzes-games-and-polls-make-for-engaging-results" target="_blank">Open source</a></article>
-          <article><b>PLOS ONE systematic review</b><span>12 of 15 studies found positive significant effects in favour of gamification.</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5376078/" target="_blank">Open source</a></article>
-          <article><b>CoR Visual Identity</b><span>Official source for CoR logo and visual identity context.</span><a href="https://www.cor.europa.eu/en/visual-identity" target="_blank">Open source</a></article>
-          <article><b>Vev</b><span>Context reference: no-code visual editor for interactive content and publishing.</span><a href="https://www.vev.design/" target="_blank">Open source</a></article>
+    <section class="chapter white-section comparison-section">
+      <div class="container">
+        <p class="chapter-label reveal">Complementarity</p>
+        <h2 class="reveal">Vev and AI-assisted internal development can serve different moments.</h2>
+        <div class="comparison-grid">
+          <article class="reveal">
+            <h3>When the need is polished visual publishing</h3>
+            <p>Vev-style tools are useful for creating interactive pages, campaigns and designed web experiences with no-code workflows.</p>
+          </article>
+          <article class="reveal delay-1 highlight-card">
+            <h3>When the need is rapid CoR-specific experimentation</h3>
+            <p>Copilot-assisted prototypes are useful for testing event-specific workflows, moderation, multilingual quizzes, live maps and custom interactions before investing further.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="chapter white-section final-plan">
+      <div class="container narrow reveal">
+        <p class="chapter-label">Final chapter</p>
+        <h2>Start small. Measure. Then decide.</h2>
+        <p class="big-text">A controlled pilot gives the Head of Unit a low-risk decision path.</p>
+      </div>
+      <div class="container plan-grid">
+        <article class="plan-step reveal"><span>01</span><h3>Select</h3><p>Choose one event or one report.</p></article>
+        <article class="plan-step reveal delay-1"><span>02</span><h3>Pilot</h3><p>Deploy one prototype in a controlled context.</p></article>
+        <article class="plan-step reveal delay-2"><span>03</span><h3>Measure</h3><p>Track participation, completion and qualitative feedback.</p></article>
+        <article class="plan-step reveal delay-3"><span>04</span><h3>Decide</h3><p>Reuse, improve, scale or stop.</p></article>
+      </div>
+    </section>
+
+    <section class="chapter closing-section">
+      <div class="container narrow reveal">
+        <h2>We are not creating games.</h2>
+        <p>We are creating new ways for citizens to engage with CoR content, using tools and skills that already exist within the institution.</p>
+      </div>
+    </section>
+
+    <section class="chapter sources-section" id="sources">
+      <div class="container">
+        <p class="chapter-label">Sources</p>
+        <h2>References used in this storytelling infographic</h2>
+        <div class="sources-list">
+          <article><strong>Nielsen Norman Group</strong><p>Users read at most 28% of words on an average web page; 20% is more likely.</p><a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">Open source</a></article>
+          <article><strong>Content Marketing Institute / Mediafly</strong><p>Interactive content reported 52.6% more engagement and 53% more time spent than static content.</p><a href="https://contentmarketinginstitute.com/video-visual-content/interactive-content-how-quizzes-games-and-polls-make-for-engaging-results" target="_blank" rel="noopener">Open source</a></article>
+          <article><strong>PLOS ONE systematic review</strong><p>12 out of 15 reviewed studies found significant positive effects in favour of gamification.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5376078/" target="_blank" rel="noopener">Open source</a></article>
+          <article><strong>CoR Visual Identity</strong><p>Official CoR visual identity reference for logo and institutional design context.</p><a href="https://www.cor.europa.eu/en/visual-identity" target="_blank" rel="noopener">Open source</a></article>
+          <article><strong>Vev</strong><p>Context reference for no-code interactive content, visual publishing and design workflows.</p><a href="https://www.vev.design/" target="_blank" rel="noopener">Open source</a></article>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="progress-wrap">
-    <div id="progress" class="progress"></div>
-  </footer>
 
   <script src="app.js"></script>
 </body>
